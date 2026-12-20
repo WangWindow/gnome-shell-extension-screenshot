@@ -25,7 +25,7 @@ function isModifierKey(keyval) {
   ].includes(keyval);
 }
 
-export default class CosnipPreferences extends ExtensionPreferences {
+export default class ScreenshotPreferences extends ExtensionPreferences {
   fillPreferencesWindow(window) {
     const settings = this.getSettings();
     window.add(this._generalPage(settings));
@@ -186,7 +186,7 @@ export default class CosnipPreferences extends ExtensionPreferences {
       title: 'About',
       icon_name: 'help-about-symbolic',
     });
-    const group = new Adw.PreferencesGroup({ title: 'Cosnip' });
+    const group = new Adw.PreferencesGroup({ title: 'Screenshot' });
     page.add(group);
     group.add(new Adw.ActionRow({
       title: 'Native GNOME Shell extension',
@@ -194,7 +194,7 @@ export default class CosnipPreferences extends ExtensionPreferences {
     }));
     group.add(new Adw.ActionRow({
       title: 'Author',
-      subtitle: 'choco2233',
+      subtitle: 'wangwindow',
     }));
     group.add(new Adw.ActionRow({
       title: 'Version',

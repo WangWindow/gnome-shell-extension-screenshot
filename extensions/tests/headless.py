@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
-EXTENSION = TESTS.parent / "cosnip@choco2233"
+EXTENSION = TESTS.parent / "screenshot@wangwindow"
 SELECTION = (320, 200, 240, 160)
 
 
@@ -41,7 +41,7 @@ def call(interface, path, method, *args):
 
 
 def native(method, *args):
-    return call("org.cosnip.Native", "/org/cosnip/Native", method, *args)
+    return call("org.screenshot.Native", "/org/screenshot/Native", method, *args)
 
 
 def state(method, *args):
@@ -50,7 +50,7 @@ def state(method, *args):
 
 def session(root):
     root = Path(root)
-    hidpi = os.environ.get("COSNIP_TEST_HIDPI") == "1"
+    hidpi = os.environ.get("SCREENSHOT_TEST_HIDPI") == "1"
     shell_log = (root / "shell.log").open("w")
     pattern_log = (root / "pattern.log").open("w")
     shell_env = dict(os.environ)
@@ -267,7 +267,7 @@ def session(root):
             print("text input: multiline, IME panel and commit passed", flush=True)
 
         schema = root / "data" / "gnome-shell" / "extensions" / EXTENSION.name / "schemas"
-        schema_id = "org.gnome.shell.extensions.cosnip"
+        schema_id = "org.gnome.shell.extensions.screenshot"
 
         def set_preference(key, value):
             run("gsettings", "--schemadir", str(schema), "set", schema_id,
@@ -415,7 +415,7 @@ def session(root):
     except Exception:
         shell_log.flush()
         logs = (root / "shell.log").read_text()
-        print('\n'.join(line for line in logs.splitlines() if 'cosnip:' in line),
+        print('\n'.join(line for line in logs.splitlines() if 'screenshot:' in line),
               file=sys.stderr)
         print(logs[-5000:], file=sys.stderr)
         raise
@@ -437,7 +437,7 @@ def main():
         session(sys.argv[2])
         return
     with tempfile.TemporaryDirectory(
-        prefix="cosnip-headless-", ignore_cleanup_errors=True
+        prefix="screenshot-headless-", ignore_cleanup_errors=True
     ) as directory:
         root = Path(directory)
         data = root / "data"
@@ -493,13 +493,13 @@ def main():
             GIO_USE_VFS="local",
         )
         if "--hidpi" in sys.argv[1:]:
-            env["COSNIP_TEST_HIDPI"] = "1"
+            env["SCREENSHOT_TEST_HIDPI"] = "1"
         run(
             "gsettings",
             "set",
             "org.gnome.shell",
             "enabled-extensions",
-            "['cosnip@choco2233']",
+            "['screenshot@wangwindow']",
             env=env,
         )
         try:

@@ -14,12 +14,12 @@ import { PinManager } from './pins.js';
 
 Gio._promisify(Shell.Screenshot.prototype, 'screenshot_stage_to_content');
 
-const SERVICE_NAME = 'org.cosnip.Native';
-const OBJECT_PATH = '/org/cosnip/Native';
+const SERVICE_NAME = 'org.screenshot.Native';
+const OBJECT_PATH = '/org/screenshot/Native';
 
 const INTERFACE_XML = `
 <node>
-  <interface name="org.cosnip.Native">
+  <interface name="org.screenshot.Native">
     <method name="Snip"/>
     <method name="Paste"/>
     <method name="Ping">
@@ -159,7 +159,7 @@ class NativeService {
   }
 
   Ping() {
-    return 'cosnip-native/9';
+    return 'screenshot-native/9';
   }
 
   Count() {
@@ -278,7 +278,7 @@ class NativeService {
   }
 }
 
-export default class CosnipExtension extends Extension {
+export default class ScreenshotExtension extends Extension {
   enable() {
     this._settings = this.getSettings();
     this._overlay = null;
@@ -306,9 +306,9 @@ export default class CosnipExtension extends Extension {
     } catch (error) {
       this._dbus.unexport();
       this._dbus = null;
-      logError(error, 'cosnip: cannot export D-Bus service');
+      logError(error, 'screenshot: cannot export D-Bus service');
     }
-    log('cosnip: native extension enabled');
+    log('screenshot: native extension enabled');
   }
 
   disable() {
@@ -346,7 +346,7 @@ export default class CosnipExtension extends Extension {
         Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
         handler);
     } catch (error) {
-      logError(error, `cosnip: cannot add ${name}`);
+      logError(error, `screenshot: cannot add ${name}`);
     }
   }
 
@@ -388,7 +388,7 @@ export default class CosnipExtension extends Extension {
       device.notify_button(time, button, Clutter.ButtonState.PRESSED);
       device.notify_button(time, button, Clutter.ButtonState.RELEASED);
     } catch (error) {
-      logError(error, 'cosnip: warp click failed');
+      logError(error, 'screenshot: warp click failed');
     }
   }
 
@@ -414,7 +414,7 @@ export default class CosnipExtension extends Extension {
           }));
       }
     } catch (error) {
-      logError(error, 'cosnip: test type failed');
+      logError(error, 'screenshot: test type failed');
     }
   }
 
@@ -446,7 +446,7 @@ export default class CosnipExtension extends Extension {
       time = Clutter.get_current_event_time() || 0;
       device.notify_button(time, 1, Clutter.ButtonState.RELEASED);
     } catch (error) {
-      logError(error, 'cosnip: test drag failed');
+      logError(error, 'screenshot: test drag failed');
     }
   }
 
@@ -463,7 +463,7 @@ export default class CosnipExtension extends Extension {
       device.notify_scroll_continuous(GLib.get_monotonic_time(), 0, step,
         Clutter.ScrollSource.FINGER, Clutter.ScrollFinishFlags.NONE);
     } catch (error) {
-      logError(error, 'cosnip: test scroll failed');
+      logError(error, 'screenshot: test scroll failed');
     }
   }
 
@@ -537,11 +537,11 @@ export default class CosnipExtension extends Extension {
           this._pins.createFromSurface(surface, x, y, width, height),
       });
       await this._overlay.open();
-      log('cosnip: overlay ready');
+      log('screenshot: overlay ready');
       return this._overlay;
     } catch (error) {
       this._overlay = null;
-      logError(error, 'cosnip: capture failed');
+      logError(error, 'screenshot: capture failed');
       return null;
     }
   }
@@ -639,7 +639,7 @@ export default class CosnipExtension extends Extension {
       const screenshot = new Shell.Screenshot();
       const [content, scale] = await screenshot.screenshot_stage_to_content();
       const texture = content.get_texture();
-      log(`cosnip: CaptureArea stage=${global.stage.width}x${global.stage.height} ` +
+      log(`screenshot: CaptureArea stage=${global.stage.width}x${global.stage.height} ` +
         `scale=${scale} texture=${texture.get_width()}x${texture.get_height()} ` +
         `area=${x},${y} ${width}x${height}`);
       const stream = Gio.MemoryOutputStream.new_resizable();
@@ -667,7 +667,7 @@ export default class CosnipExtension extends Extension {
       'image/png',
       (_clipboard, bytes) => {
         if (!bytes) {
-          log('cosnip: clipboard does not contain a PNG image');
+          log('screenshot: clipboard does not contain a PNG image');
           return;
         }
         try {
@@ -675,7 +675,7 @@ export default class CosnipExtension extends Extension {
           const pixbuf = GdkPixbuf.Pixbuf.new_from_stream(stream, null);
           this._pins.createFromClipboardPixbuf(pixbuf);
         } catch (error) {
-          logError(error, 'cosnip: cannot paste clipboard image');
+          logError(error, 'screenshot: cannot paste clipboard image');
         }
       });
   }
@@ -684,7 +684,7 @@ export default class CosnipExtension extends Extension {
     try {
       Main.extensionManager.openExtensionPrefs(this.uuid, '', {});
     } catch (error) {
-      logError(error, 'cosnip: cannot open preferences');
+      logError(error, 'screenshot: cannot open preferences');
     }
   }
 }

@@ -10,12 +10,12 @@ const resource = GLib.get_system_data_dirs()
 if (!resource)
   throw new Error('GNOME Shell extension preferences resources not found');
 Gio.Resource.load(resource)._register();
-const { default: Preferences } = await import('../cosnip@choco2233/prefs.js');
+const { default: Preferences } = await import('../screenshot@wangwindow/prefs.js');
 Gtk.init();
 Adw.init();
 const source = Gio.SettingsSchemaSource.new_from_directory(
   ARGV[0], Gio.SettingsSchemaSource.get_default(), false);
-const schema = source.lookup('org.gnome.shell.extensions.cosnip', false);
+const schema = source.lookup('org.gnome.shell.extensions.screenshot', false);
 const settings = new Gio.Settings({ settings_schema: schema });
 const prefs = Object.create(Preferences.prototype);
 const window = new Adw.PreferencesWindow();

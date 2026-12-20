@@ -3,7 +3,7 @@ import GLib from 'gi://GLib';
 
 Gtk.init();
 const window = new Gtk.Window({
-  title: 'Cosnip pixel test', default_width: 800, default_height: 550,
+  title: 'Screenshot pixel test', default_width: 800, default_height: 550,
   decorated: false,
 });
 const canvas = new Gtk.DrawingArea({ hexpand: true, vexpand: true });

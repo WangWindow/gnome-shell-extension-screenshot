@@ -42,11 +42,11 @@ function containsPoint(actor, point) {
 }
 
 export const Toolbar = GObject.registerClass({
-  GTypeName: 'CosnipToolbar',
+  GTypeName: 'ScreenshotToolbar',
 }, class Toolbar extends St.BoxLayout {
   _init(callbacks) {
     super._init({
-      style_class: 'cosnip-toolbar',
+      style_class: 'screenshot-toolbar',
       orientation: Clutter.Orientation.HORIZONTAL,
       reactive: true,
       track_hover: false,
@@ -115,7 +115,7 @@ export const Toolbar = GObject.registerClass({
 
   _separator() {
     this.add_child(new St.Widget({
-      style_class: 'cosnip-separator',
+      style_class: 'screenshot-separator',
       width: 1,
       height: 18,
       y_align: Clutter.ActorAlign.CENTER,
@@ -173,16 +173,16 @@ export const Toolbar = GObject.registerClass({
     }
     if (target === this._hoverButton)
       return;
-    this._hoverButton?.remove_style_class_name('cosnip-tool-hover');
+    this._hoverButton?.remove_style_class_name('screenshot-tool-hover');
     this._hoverButton = target;
-    this._hoverButton?.add_style_class_name('cosnip-tool-hover');
+    this._hoverButton?.add_style_class_name('screenshot-tool-hover');
     this._callbacks.onHover?.(target?._tooltip ?? null, target);
   }
 
   clearHover() {
     if (!this._hoverButton)
       return;
-    this._hoverButton.remove_style_class_name('cosnip-tool-hover');
+    this._hoverButton.remove_style_class_name('screenshot-tool-hover');
     this._hoverButton = null;
     this._callbacks.onHover?.(null, null);
   }
@@ -217,11 +217,11 @@ export const Toolbar = GObject.registerClass({
 });
 
 const ColorButton = GObject.registerClass({
-  GTypeName: 'CosnipColorButton',
+  GTypeName: 'ScreenshotColorButton',
 }, class ColorButton extends St.Button {
   _init(color, handler) {
     super._init({
-      style_class: 'cosnip-tool-button',
+      style_class: 'screenshot-tool-button',
       reactive: true,
       track_hover: true,
       can_focus: false,
@@ -258,11 +258,11 @@ const ColorButton = GObject.registerClass({
 });
 
 const ToolButton = GObject.registerClass({
-  GTypeName: 'CosnipToolButton',
+  GTypeName: 'ScreenshotToolButton',
 }, class ToolButton extends St.Button {
   _init(icon, handler) {
     super._init({
-      style_class: 'cosnip-tool-button',
+      style_class: 'screenshot-tool-button',
       reactive: true,
       track_hover: true,
       can_focus: false,
@@ -274,7 +274,7 @@ const ToolButton = GObject.registerClass({
     const fileIcon = TOOL_ICONS[icon] ?? null;
     const iconProps = {
       icon_size: 16,
-      style_class: 'cosnip-tool-icon',
+      style_class: 'screenshot-tool-icon',
       y_align: Clutter.ActorAlign.CENTER,
       x_align: Clutter.ActorAlign.CENTER,
     };
@@ -295,9 +295,9 @@ const ToolButton = GObject.registerClass({
       return;
     this._active = active;
     if (active)
-      this.add_style_class_name('cosnip-tool-active');
+      this.add_style_class_name('screenshot-tool-active');
     else
-      this.remove_style_class_name('cosnip-tool-active');
+      this.remove_style_class_name('screenshot-tool-active');
 
   }
 

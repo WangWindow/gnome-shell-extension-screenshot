@@ -22,7 +22,7 @@ export class PinManager {
     this._maxPinsId = settings.connect('changed::max-pins', () => {
       const maxPins = Math.max(1, this._settings.get_int('max-pins'));
       if (this._trimToLimit())
-        log(`cosnip: pin limit ${maxPins} reached; closed the oldest pin`);
+        log(`screenshot: pin limit ${maxPins} reached; closed the oldest pin`);
     });
   }
 
@@ -47,7 +47,7 @@ export class PinManager {
   createFromPixbuf(pixbuf, x, y, width, height) {
     const maxPins = Math.max(1, this._settings.get_int('max-pins'));
     if (this._trimToLimit(maxPins - 1))
-      log(`cosnip: pin limit ${maxPins} reached; closed the oldest pin`);
+      log(`screenshot: pin limit ${maxPins} reached; closed the oldest pin`);
     width = Math.max(1, Math.round(width));
     height = Math.max(1, Math.round(height));
     const content = pixbufToImageContent(

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <enum id="org.gnome.shell.extensions.cosnip.default-output">
+  <enum id="org.gnome.shell.extensions.screenshot.default-output">
     <value nick="copy" value="0"/>
     <value nick="save" value="1"/>
     <value nick="pin" value="2"/>
   </enum>
-  <enum id="org.gnome.shell.extensions.cosnip.save-format">
+  <enum id="org.gnome.shell.extensions.screenshot.save-format">
     <value nick="png" value="0"/>
     <value nick="jpeg" value="1"/>
   </enum>
-  <schema id="org.gnome.shell.extensions.cosnip"
-          path="/org/gnome/shell/extensions/cosnip/">
+  <schema id="org.gnome.shell.extensions.screenshot"
+          path="/org/gnome/shell/extensions/screenshot/">
     <key name="snip-shortcut" type="as">
       <default>['F1']</default>
       <summary>Snip shortcut</summary>
@@ -19,7 +19,7 @@
       <default>['F3']</default>
       <summary>Paste-as-pin shortcut</summary>
     </key>
-    <key name="default-output" enum="org.gnome.shell.extensions.cosnip.default-output">
+    <key name="default-output" enum="org.gnome.shell.extensions.screenshot.default-output">
       <default>'copy'</default>
       <summary>Action for Enter</summary>
     </key>
@@ -28,10 +28,10 @@
       <summary>Save directory; empty uses Pictures</summary>
     </key>
     <key name="filename" type="s">
-      <default>'Cosnip_%Y-%m-%d_%H-%M-%S.png'</default>
+      <default>'Screenshot_%Y-%m-%d_%H-%M-%S.png'</default>
       <summary>File name pattern</summary>
     </key>
-    <key name="save-format" enum="org.gnome.shell.extensions.cosnip.save-format">
+    <key name="save-format" enum="org.gnome.shell.extensions.screenshot.save-format">
       <default>'png'</default>
       <summary>Image format</summary>
     </key>

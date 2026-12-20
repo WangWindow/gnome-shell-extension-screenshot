@@ -130,7 +130,7 @@ export function paintPixbuf(cr, pixbuf, x, y, scale = 1, filter = null) {
 
 export function expandFilename(pattern, now) {
   const pad = value => String(value).padStart(2, '0');
-  return (pattern || 'Cosnip_%Y-%m-%d_%H-%M-%S.png').replace(
+  return (pattern || 'Screenshot_%Y-%m-%d_%H-%M-%S.png').replace(
     /%[YmdHMS]/g, token => {
       switch (token) {
         case '%Y': return String(now.get_year());

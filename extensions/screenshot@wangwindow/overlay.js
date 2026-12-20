@@ -386,7 +386,7 @@ export class NativeOverlay {
         this._selectionPixbufSelection = { ...selection };
         this._selectionCapturePromise = null;
         this._repaint();
-        log(`cosnip: native selection pixels ` +
+        log(`screenshot: native selection pixels ` +
           `${native.pixbuf.get_width()}x${native.pixbuf.get_height()} ` +
           `at ${native.scale}x`);
         return;
@@ -419,11 +419,11 @@ export class NativeOverlay {
       this._selectionPixbufSelection = { ...selection };
       this._selectionCapturePromise = null;
       this._repaint();
-      log(`cosnip: selection pixels ${pixbuf.get_width()}x${pixbuf.get_height()}`);
+      log(`screenshot: selection pixels ${pixbuf.get_width()}x${pixbuf.get_height()}`);
     } catch (error) {
       if (generation === this._captureGeneration)
         this._selectionCapturePromise = null;
-      logError(error, 'cosnip: cannot capture selection pixels');
+      logError(error, 'screenshot: cannot capture selection pixels');
     }
   }
 
@@ -446,7 +446,7 @@ export class NativeOverlay {
     const stageWidth = global.stage.width;
     const stageHeight = global.stage.height;
     this._root = new St.Widget({
-      name: 'cosnip-overlay',
+      name: 'screenshot-overlay',
       reactive: true,
       can_focus: true,
       cursor_type: Clutter.CursorType.CROSSHAIR,
@@ -551,13 +551,13 @@ export class NativeOverlay {
     this._root.add_child(this._toolbar);
 
     this._sizeBadge = new St.Label({
-      style_class: 'cosnip-size-badge',
+      style_class: 'screenshot-size-badge',
       visible: false,
     });
     this._root.add_child(this._sizeBadge);
 
     this._tips = new St.Label({
-      style_class: 'cosnip-tips',
+      style_class: 'screenshot-tips',
       visible: this._settings.get_boolean('show-tips'),
     });
     this._tips.clutter_text.set_markup(
@@ -566,7 +566,7 @@ export class NativeOverlay {
     this._root.add_child(this._tips);
 
     this._tooltip = new St.Label({
-      style_class: 'cosnip-tooltip',
+      style_class: 'screenshot-tooltip',
       visible: false,
     });
     this._root.add_child(this._tooltip);
@@ -1454,7 +1454,7 @@ export class NativeOverlay {
       uiGroup.set_child_above_sibling(panel, overlayGroup);
       this._inputPanelRaised = true;
     } catch (error) {
-      logError(error, 'cosnip: cannot raise the input panel');
+      logError(error, 'screenshot: cannot raise the input panel');
     }
   }
 
@@ -1471,7 +1471,7 @@ export class NativeOverlay {
         return;
       uiGroup.set_child_below_sibling(panel, overlayGroup);
     } catch (error) {
-      logError(error, 'cosnip: cannot restore the input panel');
+      logError(error, 'screenshot: cannot restore the input panel');
     }
   }
 
@@ -1486,7 +1486,7 @@ export class NativeOverlay {
 
   _createTextEntry(point) {
     const entry = new St.Entry({
-      style_class: 'cosnip-text-entry',
+      style_class: 'screenshot-text-entry',
       can_focus: true,
       reactive: true,
       width: Math.min(360, Math.max(120, this._selection.w - (point.x - this._selection.x))),
@@ -1581,12 +1581,12 @@ export class NativeOverlay {
         continue;
       if (Math.abs(pixbuf.get_width() - expectedWidth) > 1 ||
           Math.abs(pixbuf.get_height() - expectedHeight) > 1) {
-        log(`cosnip: native monitor capture is ` +
+        log(`screenshot: native monitor capture is ` +
           `${pixbuf.get_width()}x${pixbuf.get_height()}, expected ` +
           `${expectedWidth}x${expectedHeight}; using the stage crop`);
         continue;
       }
-      log(`cosnip: native monitor pixels ` +
+      log(`screenshot: native monitor pixels ` +
         `${pixbuf.get_width()}x${pixbuf.get_height()} at ${scale}x`);
       const left = Math.round((selection.x - geometry.x) * scale);
       const top = Math.round((selection.y - geometry.y) * scale);
@@ -1687,7 +1687,7 @@ export class NativeOverlay {
     try {
       await copySurfaceToClipboard(surface, this._selectionDpi());
     } catch (error) {
-      log(`cosnip: copy failed (error ${error.code ?? 'unknown'})`);
+      log(`screenshot: copy failed (error ${error.code ?? 'unknown'})`);
       this._notify('Copy failed; see log');
       return;
     }
@@ -1696,7 +1696,7 @@ export class NativeOverlay {
         const path = await this._saveSurfaceToDisk(surface);
         this._notifySaved(path, 'Screenshot copied and saved');
       } catch (error) {
-        log(`cosnip: copy-save failed (error ${error.code ?? 'unknown'})`);
+        log(`screenshot: copy-save failed (error ${error.code ?? 'unknown'})`);
         this._notify('Copied; image save failed');
       }
     } else {
@@ -1724,7 +1724,7 @@ export class NativeOverlay {
       this._notifySaved(path);
       this._close();
     } catch (error) {
-      log(`cosnip: save failed (error ${error.code ?? 'unknown'})`);
+      log(`screenshot: save failed (error ${error.code ?? 'unknown'})`);
       this._notify('Save failed; see log');
     } finally {
       this._saving = false;
@@ -1772,16 +1772,16 @@ export class NativeOverlay {
       notification.addAction('Open folder', openFolder);
       source.addNotification(notification);
     } catch (error) {
-      logError(error, 'cosnip: cannot show save notification');
+      logError(error, 'screenshot: cannot show save notification');
       this._notify(`Saved ${path}`);
     }
   }
 
   _notify(message) {
     try {
-      Main.notify('Cosnip', message);
+      Main.notify('Screenshot', message);
     } catch (_error) {
-      log(`cosnip: ${message}`);
+      log(`screenshot: ${message}`);
     }
   }
 

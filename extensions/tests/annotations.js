@@ -1,7 +1,7 @@
 import {
   Tool, createAnnotation, draftBounds, mosaicCells, strokeMaskContains,
   updateAnnotation
-} from '../cosnip@choco2233/annotations.js';
+} from '../screenshot@wangwindow/annotations.js';
 
 function assert(condition, message) {
   if (!condition)
